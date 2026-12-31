@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Happy New Year 2027 — A magical New Year greeting filled with love, joy, and warm wishes from Moumita Raha to Everyone!"
+  />
+  <meta property="og:title" content="Happy New Year 2027 ✨ | From Moumita Raha" />
+  <meta
+    property="og:description"
+    content="New Year, New Dreams, New Beginnings! Open your special 2027 greeting and surprise wish from Moumita Raha."
+  />
+  <meta name="theme-color" content="#0b0616" />
+  <title>Happy New Year 2027 ✨ | From Moumita Raha</title>
+
+  <!-- Google Fonts with graceful serif & sans-serif fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Custom SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffd700'/%3E%3Cstop offset='50%25' stop-color='%23ff5ca8'/%3E%3Cstop offset='100%25' stop-color='%239d4edd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0616'/%3E%3Cpath d='M32 8l5.5 16.5L54 30l-16.5 5.5L32 52l-5.5-16.5L10 30l16.5-5.5z' fill='url(%23g)'/%3E%3C/svg%3E"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Glow Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb orb-gold"></div>
+    <div class="glow-orb orb-pink"></div>
+    <div class="glow-orb orb-purple"></div>
+    <div class="glow-orb orb-center"></div>
+  </div>
+
+  <!-- Fullscreen Interactive Canvas: Starfield, Fireworks & Golden Confetti -->
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Hearts, Stars & Golden Particles Layer -->
+  <div id="floatingElements" class="floating-elements" aria-hidden="true"></div>
+
+  <!-- Top Sticky Glass Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <span class="brand-sparkle" aria-hidden="true">✨</span>
+      <span class="brand-text">Moumita Raha <span class="brand-divider">•</span> 2027</span>
+    </div>
+
+    <div class="nav-actions">
+      <!-- Firework Burst Trigger Button -->
+      <button
+        id="fireworksBtn"
+        class="glass-pill-btn"
+        type="button"
+        aria-label="Launch celebration fireworks"
+        title="Launch extra fireworks!"
+      >
+        <span class="btn-icon" aria-hidden="true">🎆</span>
+        <span class="btn-label">Fireworks</span>
+      </button>
+
+      <!-- Mute / Unmute Celebration Music Button (Plays only after user interaction) -->
+      <button
+        id="musicToggleBtn"
+        class="glass-pill-btn music-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Play background celebration music"
+      >
+        <span id="musicIcon" class="btn-icon" aria-hidden="true">🔇</span>
+        <span id="musicLabel" class="btn-label">Play Music</span>
+        <span class="equalizer" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+      <!-- Native Share / Copy-Link Button -->
+      <button
+        id="shareTopBtn"
+        class="glass-pill-btn share-pill"
+        type="button"
+        aria-label="Share this New Year greeting"
+      >
+        <span class="btn-icon" aria-hidden="true">💌</span>
+        <span class="btn-label">Share</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- ==================== HERO & MAIN GREETING SECTION ==================== -->
+    <section class="hero-section reveal-on-scroll is-visible" id="top">
+      <div class="greeting-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>A Special Greeting From <strong>Moumita Raha</strong> to <strong>Everyone</strong></span>
+        <span aria-hidden="true">🌟</span>
+      </div>
+
+      <!-- Large Glowing Animated Heading -->
+      <h1 class="hero-title" aria-label="Happy New Year 2027">
+        <span class="title-line">HAPPY NEW YEAR</span>
+        <span class="title-year" data-text="2027">2027</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="hero-subtitle">New Year, New Dreams, New Beginnings!</p>
+
+      <!-- Decorative Festive Divider -->
+      <div class="ornament-divider" aria-hidden="true">
+        <span class="line"></span>
+        <span class="diamond">✦</span>
+        <span class="star">★</span>
+        <span class="diamond">✦</span>
+        <span class="line"></span>
+      </div>
+
+      <!-- Live Countdown Display for New Year 2027 -->
+      <div class="countdown-wrapper glass-panel" aria-live="polite">
+        <p id="countdownHeading" class="countdown-label">
+          <span aria-hidden="true">⏳</span> Counting Down to Midnight — Welcome 2027
+        </p>
+        <div id="countdownGrid" class="countdown-grid">
+          <div class="time-box">
+            <span id="daysVal" class="time-number">00</span>
+            <span class="time-unit">Days</span>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <span id="hoursVal" class="time-number">00</span>
+            <span class="time-unit">Hours</span>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <span id="minutesVal" class="time-number">00</span>
+            <span class="time-unit">Minutes</span>
+          </div>
+          <div class="time-sep" aria-hidden="true">:</div>
+          <div class="time-box">
+            <span id="secondsVal" class="time-number">00</span>
+            <span class="time-unit">Seconds</span>
+          </div>
+        </div>
+        <p id="countdownSubtext" class="countdown-subtext">
+          Tap anywhere in the night sky to launch sparkling fireworks ✨
+        </p>
+      </div>
+
+      <!-- Main Greeting Message Card -->
+      <article class="greeting-card glass-panel reveal-on-scroll">
+        <div class="card-corner corner-tl" aria-hidden="true"></div>
+        <div class="card-corner corner-tr" aria-hidden="true"></div>
+        <div class="card-corner corner-bl" aria-hidden="true"></div>
+        <div class="card-corner corner-br" aria-hidden="true"></div>
+
+        <div class="card-icon-badge" aria-hidden="true">🥳</div>
+
+        <div class="greeting-copy">
+          <p>
+            As we welcome another beautiful year, I wish everyone endless happiness, good health,
+            success and countless reasons to smile. May this year bring new opportunities, beautiful
+            memories, stronger friendships and dreams that turn into reality.
+          </p>
+          <p>
+            Forget the worries of yesterday, embrace the possibilities of tomorrow, and make every
+            moment count.
+          </p>
+          <p class="greeting-highlight">
+            Thank you to everyone who has been a part of my journey. Let's make 2027 unforgettable!
+          </p>
+        </div>
+
+        <!-- Primary Interactive CTA Buttons -->
+        <div class="hero-cta-group">
+          <button id="surpriseBtn" class="surprise-btn" type="button">
+            <span class="surprise-shimmer" aria-hidden="true"></span>
+            <span class="surprise-text">Click for a Surprise 🎁</span>
+          </button>
+
+          <button id="shareMainBtn" class="secondary-cta-btn" type="button">
+            <span aria-hidden="true">✨</span> Share Greeting
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== CELEBRATION GALLERY SECTION ==================== -->
+    <section class="gallery-section reveal-on-scroll" aria-labelledby="galleryHeading">
+      <div class="section-header">
+        <span class="section-eyebrow">Magical Moments • 2027</span>
+        <h2 id="galleryHeading" class="section-title">Lights, Sparkles &amp; Celebration</h2>
+        <p class="section-desc">
+          Golden skies, glowing dreams, festive balloons, gifts, and radiant lights to welcome a joyful year ahead.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Picture 1: Golden Fireworks in the Night Sky -->
+        <figure class="gallery-card glass-panel" tabindex="0" role="button" aria-label="View Golden Fireworks in the Night Sky full size">
+          <div class="gallery-img-wrap">
+            <img
+              src="assets/fireworks-sky.jpg"
+              alt="Golden, rose-pink, and royal-purple fireworks illuminating the midnight sky"
+              loading="lazy"
+            />
+            <span class="gallery-tag">🎆 Midnight Sky</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <h3>Golden Fireworks in the Sky</h3>
+            <p>May your ambitions shine as brightly as golden bursts across the midnight stars.</p>
+          </figcaption>
+        </figure>
+
+        <!-- Picture 2: Beautiful Glowing 2027 Numbers -->
+        <figure class="gallery-card glass-panel" tabindex="0" role="button" aria-label="View Glowing 2027 Celebration full size">
+          <div class="gallery-img-wrap">
+            <img
+              src="assets/glowing-2027.jpg"
+              alt="Glowing golden 2027 numbers surrounded by balloons, fairy lights, and golden sparkles"
+              loading="lazy"
+            />
+            <span class="gallery-tag">✨ Welcome 2027</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <h3>Radiant 2027 New Beginnings</h3>
+            <p>A brand-new chapter glowing with hope, courage, and limitless possibilities.</p>
+          </figcaption>
+        </figure>
+
+        <!-- Picture 3: Colourful Celebration Lights -->
+        <figure class="gallery-card glass-panel" tabindex="0" role="button" aria-label="View Colourful Celebration Lights full size">
+          <div class="gallery-img-wrap">
+            <img
+              src="assets/celebration-lights.jpg"
+              alt="Warm golden fairy lights, glowing star lanterns, and colourful pink and purple festive bokeh"
+              loading="lazy"
+            />
+            <span class="gallery-tag">🌟 Festive Glow</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <h3>Colourful Celebration Lights</h3>
+            <p>Warm lights and sparkling lanterns to brighten every path you walk this year.</p>
+          </figcaption>
+        </figure>
+
+        <!-- Picture 4: Aesthetic New Year Balloons, Gifts & Lights -->
+        <figure class="gallery-card glass-panel" tabindex="0" role="button" aria-label="View Gifts, Balloons and Festive Joy full size">
+          <div class="gallery-img-wrap">
+            <img
+              src="assets/aesthetic-gifts.jpg"
+              alt="Wrapped golden and blush-pink gifts, metallic balloons, star ornaments, and twinkling lights"
+              loading="lazy"
+            />
+            <span class="gallery-tag">🎁 Pure Joy</span>
+          </div>
+          <figcaption class="gallery-caption">
+            <h3>Gifts, Balloons &amp; Sweet Surprises</h3>
+            <p>Every day of 2027 holds a precious gift waiting to unfold with joy and gratitude.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== SPECIAL MESSAGE SECTION ==================== -->
+    <section class="heart-wish-section reveal-on-scroll" aria-labelledby="heartWishHeading">
+      <div class="heart-card glass-panel">
+        <div class="floating-heart-emblem" aria-hidden="true">❤️</div>
+
+        <h2 id="heartWishHeading" class="heart-title">A Little Wish From My Heart</h2>
+
+        <div class="ornament-divider compact" aria-hidden="true">
+          <span class="line"></span>
+          <span class="diamond">♥</span>
+          <span class="line"></span>
+        </div>
+
+        <blockquote class="poetic-verse">
+          <p class="poem-stanza">
+            <span>May your days be filled with sunshine,</span>
+            <span>Your nights with peaceful dreams,</span>
+            <span>Your heart with endless happiness,</span>
+            <span>And your life with beautiful surprises.</span>
+          </p>
+
+          <p class="poem-prose">
+            May you achieve what you dream of and find happiness in the little things.
+          </p>
+
+          <p class="poem-finale">
+            Wishing you <strong>365 days</strong> of happiness, <strong>12 months</strong> of success
+            and <strong>52 weeks</strong> of beautiful memories!
+          </p>
+        </blockquote>
+
+        <!-- Celebration Pillars Trio -->
+        <div class="wish-pillars">
+          <div class="pillar-item">
+            <span class="pillar-num">365</span>
+            <span class="pillar-label">Days of Happiness</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">12</span>
+            <span class="pillar-label">Months of Success</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">52</span>
+            <span class="pillar-label">Weeks of Beautiful Memories</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PERSONAL SIGNATURE FOOTER ==================== -->
+    <footer class="signature-section reveal-on-scroll">
+      <div class="signature-card glass-panel">
+        <div class="sparkle-crown" aria-hidden="true">✨ 💖 ✨</div>
+
+        <p class="signature-lead">With Lots of Love &amp; Best Wishes ❤️</p>
+
+        <div class="signature-author-wrap">
+          <span class="from-label">From:</span>
+          <h2 class="signature-name">Moumita Raha</h2>
+        </div>
+
+        <p class="signature-tagline">Sending warm wishes to everyone!</p>
+
+        <div class="footer-actions">
+          <button id="surpriseFooterBtn" class="surprise-btn compact-surprise" type="button">
+            <span class="surprise-shimmer" aria-hidden="true"></span>
+            <span class="surprise-text">Click for a Surprise 🎁</span>
+          </button>
+
+          <button id="shareFooterBtn" class="secondary-cta-btn" type="button">
+            <span aria-hidden="true">🔗</span> Share With Loved Ones
+          </button>
+        </div>
+
+        <p class="footer-note">
+          Made with ❤️ by Moumita Raha • Happy New Year 2027 🎆
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== INTERACTIVE SURPRISE MODAL ==================== -->
+  <div
+    id="surpriseModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="surpriseModalTitle"
+    hidden
+  >
+    <div class="modal-card glass-panel">
+      <button
+        id="closeSurpriseBtn"
+        class="modal-close-btn"
+        type="button"
+        aria-label="Close surprise wish"
+      >
+        ✕
+      </button>
+
+      <div class="modal-gift-burst" aria-hidden="true">
+        <span class="orbit-sparkle s1">✨</span>
+        <span class="orbit-sparkle s2">💖</span>
+        <span class="gift-icon">🎁</span>
+        <span class="orbit-sparkle s3">🌟</span>
+        <span class="orbit-sparkle s4">🎆</span>
+      </div>
+
+      <span class="modal-eyebrow">Your Special 2027 Blessing ✨</span>
+      <h3 id="surpriseModalTitle" class="modal-title">Happy New Year 2027!</h3>
+
+      <p id="surpriseDynamicWish" class="modal-wish-text">
+        May 2027 wrap your life in golden moments, fill your home with laughter, crown your efforts
+        with shining success, and bless you and your loved ones with radiant health and peace!
+      </p>
+
+      <div class="modal-signature">
+        <span>With warmest hugs &amp; wishes,</span>
+        <strong>— Moumita Raha ❤️</strong>
+      </div>
+
+      <div class="modal-actions">
+        <button id="anotherWishBtn" class="surprise-btn modal-primary-btn" type="button">
+          <span class="surprise-shimmer" aria-hidden="true"></span>
+          <span class="surprise-text">Another Magical Wish ✨</span>
+        </button>
+        <button id="celebrateMoreBtn" class="secondary-cta-btn" type="button">
+          🎆 Grand Fireworks
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GALLERY IMAGE LIGHTBOX MODAL ==================== -->
+  <div
+    id="lightboxModal"
+    class="modal-backdrop lightbox-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Celebration Picture Preview"
+    hidden
+  >
+    <div class="lightbox-content glass-panel">
+      <button
+        id="closeLightboxBtn"
+        class="modal-close-btn"
+        type="button"
+        aria-label="Close picture preview"
+      >
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-meta">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastNotification" class="toast-notification" role="status" aria-live="polite">
+    <span id="toastIcon" aria-hidden="true">✨</span>
+    <span id="toastMessage">Link copied to clipboard!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
